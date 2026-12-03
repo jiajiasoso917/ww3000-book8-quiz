@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Midterm Test 2 (Lessons 1&ndash;10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Midterm Test 2 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M2 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Mount St. Helens</h2>
+    <p>Up until the spring of 1980, Washington's vast Mount St. Helens wilderness area was a lovely place to visit. Although the mountain was an active volcano, more than a century had passed since its last eruption. For <b>generations</b> the region had been home to many kinds of plants and animals, and Mount St. Helens and the Spirit Lake Basin had provided recreation for thousands of visitors.</p>
+    <p>The mountain began to show signs of volcanic unrest in March of that year. The first scientists who came to investigate had an <b>inkling</b> that something big was about to happen. Soon teams of volcanologists (scientists who study volcanoes) were <b>deployed</b> all around the area. They took <b>meticulous</b> measurements of earthquakes, escaping steam, and other signs of volcanic activity deep inside the mountain. Many warned that a <b>calamity</b> was coming, and soon after, local authorities began to <b>entreat</b> nearby residents to evacuate. The authorities <b>endeavored</b> to get everyone out of the danger zone, but some residents chose to remain.</p>
+    <p>One of those who wouldn't budge was an elderly man named Harry Truman. He had the same name as the U.S. president who served at the end of World War II. The Truman on Mount St. Helens became famous for stubbornly refusing to leave his beloved lodge on the mountain. Throughout the spring of 1980, scientists warned him that a major eruption was <b>imminent</b>, but Truman stayed put.</p>
+    <p>By mid-May, earthquakes shook the mountain almost daily, and plumes of gas, smoke, and ash rose ominously into the Washington sky. Hundreds of scientists and a fascinated nation watched and waited. Then on the morning of May 18, 1980, Mount St. Helens erupted. The north face of the mountain collapsed in a massive explosion. In a few moments, a gigantic slab of rock and ice slammed into nearby Spirit Lake. A <b>deluge</b> of debris roared fourteen miles down the Toutle River.</p>
+    <p>Next, a tremendous second explosion swept over ridges and toppled trees. The blast devastated nearly 150 square miles of forest. At the same time, a mushroom-shaped column of ash rose thousands of feet into the air, turning day into night. Gray ash fell all across western Washington and beyond. Tons of rock and mud scoured the volcano's sides. The eruption lasted nine hours, <b>wreaking</b> terrible damage.</p>
+    <p>Fifty-seven people died on Mount St. Helens that day. Among them were many dedicated scientists and the <b>irascible</b> Harry Truman. In time, nature proved remarkably <b>resilient</b>. Surviving plants and animals rose out of the ash, reestablishing life. In 1982 Congress created the national Volcanic Monument. This is a 110,000-acre park and research area near Mount St. Helens. Thousands of visitors come to view the volcano each year. Today Mount St. Helens remains an awesome reminder of nature's power.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M2";
+const LESSON_NUM = 102;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Midterm Test 2";
+const QUESTIONS = [
+{"q": "Read these words from the passage. <i>For <b>generations</b> the region had been home to many kinds of plants and animals . . .</i> In this sentence, <b>generations</b> means", "o": ["parents and grandparents.", "spans of time.", "people born around the same time.", "animals born around the same time."], "a": 1},
+{"q": "Read this sentence from the passage. <i>The first scientists who came to investigate had an <b>inkling</b> that something big was about to happen.</i> In this sentence, <b>inkling</b> means", "o": ["suspicion.", "message.", "warning.", "proof."], "a": 0},
+{"q": "Read these words from the passage. <i>Soon teams of volcanologists . . . were <b>deployed</b> all around the area.</i> In this sentence, <b>deployed</b> means", "o": ["getting ready for battle.", "hiking.", "put to work.", "conducting experiments."], "a": 2},
+{"q": "Read these words from the passage. <i>They took <b>meticulous</b> measurements of . . . signs of volcanic activity deep inside the mountain.</i> <b>Meticulous</b> measurements are", "o": ["unnecessary.", "urgent.", "extremely careful.", "made by doctors."], "a": 2},
+{"q": "Read these words from the passage. <i>Many warned that a <b>calamity</b> was coming . . .</i> In this sentence, <b>calamity</b> means", "o": ["snowstorm.", "spring flood.", "volcano.", "disaster."], "a": 3},
+{"q": "Read these words from the passage. <i>. . . local authorities began to <b>entreat</b> nearby residents to evacuate.</i> In this sentence, <b>entreat</b> means", "o": ["plead with.", "order.", "transport.", "make plans for."], "a": 0},
+{"q": "Read this sentence from the passage. <i>The authorities <b>endeavored</b> to get everyone out of the danger zone, but some residents chose to remain.</i> In this sentence, <b>endeavored</b> means", "o": ["hoped.", "made a serious effort.", "made a reckless attempt.", "forced."], "a": 1},
+{"q": "Read these words from the passage. <i>Throughout the spring of 1980, scientists warned him that a major eruption was <b>imminent</b> . . .</i> In this sentence, <b>imminent</b> means", "o": ["possible.", "extremely dangerous.", "about to happen.", "fatal."], "a": 2},
+{"q": "Read this sentence from the passage. <i>A <b>deluge</b> of debris roared fourteen miles down the Toutle River.</i> In this sentence, <b>deluge</b> means", "o": ["flood.", "lake.", "rainfall.", "pile."], "a": 0},
+{"q": "Read this sentence from the passage. <i>The eruption lasted nine hours, <b>wreaking</b> terrible damage.</i> In this sentence, <b>wreaking</b> means", "o": ["witnessing.", "inflicting.", "describing.", "uncovering."], "a": 1},
+{"q": "Read this sentence from the passage. <i>Among them were many dedicated scientists and the <b>irascible</b> Harry Truman.</i> In this sentence, <b>irascible</b> means", "o": ["frail.", "courageous.", "loyal.", "irritable."], "a": 3},
+{"q": "Read this sentence from the passage. <i>In time, nature proved remarkably <b>resilient</b>.</i> In this sentence, <b>resilient</b> means that nature", "o": ["has a remarkable ability to recover.", "can be remarkably terrifying.", "is remarkably beautiful.", "is remarkably cruel."], "a": 0}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

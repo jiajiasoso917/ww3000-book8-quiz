@@ -9,3 +9,6 @@ label{display:block;padding:6px 0;cursor:pointer}
 .correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
 .review{border-top:1px solid #ddd;padding:10px 0}
 .hidden{display:none}
+.passage{border:1px solid #ddd;border-radius:10px;padding:16px;margin:14px 0;background:#fafaf7;line-height:1.7}
+.passage h2{margin-top:0}
+.passage p{font-weight:400}

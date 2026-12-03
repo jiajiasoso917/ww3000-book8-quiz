@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Final Test 4 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Final Test 4 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F4 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>The Great San Francisco Earthquake and Fire, Part 2</h2>
+    <p>Poor communication further <b>stymied</b> the San Francisco Fire Department. Without the ability to communicate, officers could not easily <b>delegate</b> jobs, which left many firemen on their own. Nothing like the disaster they now faced had ever tested these brave men&rsquo;s training and <b>stamina</b>. Exhausted, <b>sweltering</b> in the flames, they did the best they could. Men would occasionally sleep for a few minutes on the ground before getting back up to continue to battle the blaze. It was so hot that it seemed as though the air itself was on fire.</p>
+    <p>Spreading blazes <b>encroached</b> on every neighborhood. Some thought it would be <b>feasible</b> to put out fires by blowing up burning buildings, but the explosions only spread the flames. Many smaller fires came together, forming one grotesque three-mile-long blaze. The fire grew so huge that firefighters drained a 100,000-gallon water cistern without having the slightest impact. The flames raged on relentlessly for three days, causing unimaginable <b>havoc</b>. Slowly, though, firefighters began to win their fight against the blaze, aided by a change in the direction of the wind from east to west, which blew the fire back in the direction it had come. Then came some heavy rains that helped to extinguish the blaze. By April 21, the firefighters had finally triumphed. It did not seem like much of a victory, however. Twenty-three hundred people had perished in the catastrophe, and the fire department lost twenty stations and a large <b>cache</b> of equipment. Its highest-ranking officer was dead, but the fire was out at last.</p>
+    <p>Firefighters&rsquo; heroic efforts, along with the assistance from soldiers, policemen, and ordinary citizens, saved much of San Francisco. After the fire, city leaders vowed never to put San Francisco in such a <b>precarious</b> position again. Firefighting innovations helped to protect against a repeat of the 1906 disaster. Today in San Francisco, there are twenty-three vintage firehouses that <b>commemorate</b> the heroes of 1906. It is not mere <b>rhetoric</b> to say that San Francisco owes its life to them.</p>
+    <p>Thanks to these intrepid men, and thanks to men and women who followed in their footsteps, the <b>panorama</b> of San Francisco&rsquo;s skyline remains one of the world&rsquo;s most beautiful and well-known cityscapes.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F4";
+const LESSON_NUM = 114;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Final Test 4";
+const QUESTIONS = [
+{"q": "Poor communication further <b>stymied</b> the San Francisco Fire Department. This means that poor communication", "o": ["angered firefighters.", "made it difficult for firefighters to work.", "caused firefighters to lose their lives.", "alienated firefighters from one another."], "a": 1},
+{"q": "To <b>delegate</b> jobs is to", "o": ["assign them.", "do them well.", "do them sloppily.", "be unable to do them."], "a": 0},
+{"q": "<b>Stamina</b> is the ability to", "o": ["think quickly.", "give tasks to others.", "withstand hardship.", "care about other people's welfare."], "a": 2},
+{"q": "Firefighters <b>sweltered</b> as they worked. This means that they", "o": ["felt exhausted.", "perspired.", "suffered from great heat.", "worked as hard as they could."], "a": 2},
+{"q": "To <b>encroach</b> on a neighborhood is to", "o": ["work there.", "engulf it instantly.", "encircle it.", "go over its boundaries."], "a": 3},
+{"q": "Something that is <b>feasible</b> is", "o": ["challenging.", "doable.", "wildly successful.", "doubtful."], "a": 1},
+{"q": "In the passage, <b>havoc</b> means", "o": ["devastation.", "fury.", "fear.", "heat."], "a": 0},
+{"q": "In the passage, \"a <b>cache</b> of equipment\" means", "o": ["stolen equipment.", "needed equipment.", "equipment that someone has stored.", "equipment that someone has just purchased."], "a": 2},
+{"q": "In the passage, \"a <b>precarious</b> position\" means", "o": ["an embarrassing position.", "an illegal position.", "a position that is too high above the ground.", "an unsafe position."], "a": 3},
+{"q": "To <b>commemorate</b> heroes is to", "o": ["remember and honor them.", "cheer for them.", "vote for them in elections.", "ask for their autographs."], "a": 0},
+{"q": "In the passage, <b>rhetoric</b> means", "o": ["gratefulness.", "exaggerated or insincere language.", "exaggerated emotion.", "the art of using language skillfully."], "a": 1},
+{"q": "The <b>panorama</b> of San Francisco's skyline is", "o": ["a postcard of its skyline.", "an obstructed view of its skyline.", "a skyline of ruined buildings.", "a full view of its skyline."], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Final Test 3 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Final Test 3 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F3 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>The Great San Francisco Earthquake and Fire, Part 1</h2>
+    <p>By the start of the twentieth century, San Francisco had become one of America&rsquo;s most <b>picturesque</b> cities. <b>Ornate</b> Victorian homes, steep hills, and a bustling downtown enhanced San Francisco&rsquo;s reputation as the jewel of the West Coast. However, all that changed one spring day in 1906. A powerful earthquake, followed by several huge fires, nearly <b>razed</b> the city. This was one of the worst natural disasters in American history.</p>
+    <p>Fire had <b>engulfed</b> the city on six previous occasions, but each time, San Franciscans had rebuilt their city. Leaders from the fire department and other local agencies understood how <b>susceptible</b> the city was to fire danger. At the time, most of San Francisco&rsquo;s structures were made of wood and other highly <b>combustible</b> materials. Many homeowners, landlords, and business owners were guilty of <b>flagrant</b> fire code violations. As precautionary measures, they installed extra hydrants and underground water tanks called cisterns. But no one had ever <b>contemplated</b> the kind of calamity that began at 5:12 a.m. on April 18, 1906.</p>
+    <p>At that exact moment in time, a strong earthquake jolted the city&rsquo;s residents awake. The quake was felt by people who lived as far north as Oregon and as far south as Los Angeles, and the tremors lasted between forty and sixty seconds. A major quake is terrible enough, but many other misfortunes <b>conspired</b> to worsen the situation. In one cruel twist of fate, fire chief Dennis Sullivan was fatally injured in the earthquake, depriving the city of his leadership. Many of the firemen in the downtown district had just returned from a three-alarm fire in the city when the earthquake hit. Already exhausted, they had to immediately return to work when the earthquake <b>simultaneously</b> ignited fifty-two separate fires in various parts of the city. Tragically, the quake also destroyed San Francisco&rsquo;s fire alarm system. Not a single fire alarm sounded during the entire ordeal.</p>
+    <p>San Francisco&rsquo;s water reservoirs were located twenty miles from the city. Six miles of that distance was on the earthquake&rsquo;s fault line. This was a serious <b>hindrance</b> to firefighters. To make things worse, the quake completely destroyed many of the city&rsquo;s underground water pipes. Backup pipelines, it was quickly learned, were <b>ineffectual</b>. Firefighters attempted to access hydrant after hydrant, but they were unable to get even one drop of water. Firefighters had to draw water from emergency cisterns, but these soon went dry. In desperation, firefighters tried to get water from city sewers.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F3";
+const LESSON_NUM = 113;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Final Test 3";
+const QUESTIONS = [
+{"q": "Read this sentence from the passage. <i>By the early 1900s, San Francisco had become one of America&rsquo;s most <b>picturesque</b> cities.</i> In this sentence, <b>picturesque</b> means", "o": ["artistic.", "beautiful.", "prosperous.", "famous."], "a": 1},
+{"q": "Read these words from the passage. <i><b>Ornate</b> Victorian homes ...</i> In this sentence, <b>ornate</b> means", "o": ["expensive.", "colorful.", "elaborately decorated.", "lovely and old-fashioned."], "a": 2},
+{"q": "Read this sentence from the passage. <i>A powerful earthquake, followed by several huge fires, nearly <b>razed</b> the city.</i> In this sentence, <b>razed</b> means", "o": ["destroyed.", "terrified.", "bankrupted.", "attacked."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Fire had <b>engulfed</b> the city on six previous occasions.</i> In this sentence, <b>engulfed</b> means", "o": ["overwhelmed.", "frightened.", "challenged.", "approached."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Leaders from the fire department and other local agencies understood how <b>susceptible</b> the city was to fire danger.</i> In this sentence, <b>susceptible</b> means", "o": ["close.", "vulnerable.", "terrified.", "wary."], "a": 1},
+{"q": "Read this sentence from the passage. <i>At the time, most of San Francisco&rsquo;s structures were made of wood and other highly <b>combustible</b> materials.</i> In this sentence, <b>combustible</b> means", "o": ["weak.", "oily.", "flammable.", "suspicious."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Many homeowners, landlords, and business owners were guilty of <b>flagrant</b> fire code violations.</i> In this sentence, <b>flagrant</b> means", "o": ["sneaky.", "careless.", "intentional.", "clearly bad."], "a": 3},
+{"q": "Read this sentence from the passage. <i>But no one had ever <b>contemplated</b> the kind of calamity that began at 5:12 on the morning of April 18, 1906.</i> In this sentence, <b>contemplated</b> means", "o": ["feared.", "escaped.", "fought.", "thought about."], "a": 3},
+{"q": "Read this sentence from the passage. <i>A major quake is bad enough, but many other misfortunes <b>conspired</b> to worsen the situation.</i> In this sentence, <b>conspired</b> means", "o": ["planned.", "came together.", "threatened.", "happened."], "a": 1},
+{"q": "Read these words from the passage. <i>... when the earthquake <b>simultaneously</b> ignited fifty-two separate fires in different parts of the city.</i> In this sentence, <b>simultaneously</b> means", "o": ["accidentally.", "tragically.", "at the same time.", "in the same place."], "a": 2},
+{"q": "Read this sentence from the passage. <i>This was a major <b>hindrance</b> to firefighters.</i> A <b>hindrance</b> is anything that", "o": ["is an obstacle.", "upsets people.", "kills people.", "makes people realize how tragic a situation is."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Backup pipelines turned out to be <b>ineffectual</b> as well.</i> In this sentence, <b>ineffectual</b> means", "o": ["broken.", "not having the desired result.", "burned.", "not available in time."], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

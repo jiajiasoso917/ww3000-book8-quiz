@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Final Test 1 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Final Test 1 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F1 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Charlie Chaplin, Part 1</h2>
+    <p>No one has left a more <b>indelible</b> mark on film than Charlie Chaplin. Throughout his <b>prolific</b> fifty-year career, Chaplin was a beloved international star. His <b>impeccable</b> comedic timing and cinematic skills came along just as movies were becoming an important art form. With his <b>irrepressible</b> &ldquo;Little Tramp&rdquo; character, always clad in a derby hat and loose-fitting pants, Chaplin showed the world that humor was the true international language.</p>
+    <p>Charles Spencer Chaplin was born on April 16, 1889, in London, England. His parents separated when he was only a year old, and he was raised by his mother. Though his mother suffered from mental illness, she inspired her young son. Before her illness, she was a music hall performer, and, apparently, she <b>bequeathed</b> to Chaplin her talents for humor, singing, and dancing. As a child, Chaplin developed an <b>ardent</b> love for performing. Though he worked various jobs onstage and off to help support his family, he soon decided to become an entertainer himself.</p>
+    <p>At first Chaplin worked for a <b>pittance</b> as a performer in assorted dance troupes and musical theater companies. One of these, the Fred Karno Company, had a huge impact on his comedic development. In 1910 and 1912, Chaplin toured the U.S. with the Karno group. During the tour, producer Mack Sennett, the patriarch of American silent film comedy, happened to catch the show. Sennett was impressed with Chaplin&rsquo;s <b>agile</b> manner on stage and knew that he had found a great talent. Sennett hired Chaplin right away. A new <b>epoch</b> in screen comedy was about to begin.</p>
+    <p>Chaplin made his film debut in 1914 with <i>Making a Living</i>. He then starred in a string of films, most of them <b>vignettes</b>. Soon Chaplin wanted more control of his movies. He began directing with his thirteenth film, <i>Caught in the Rain</i>. Even in 1915 when he began working with a new film company, Essanay, Chaplin kept creative control over his work. Chaplin, the <b>indefatigable</b> genius, turned out hit after hit. . Among his most <b>renowned</b> early comedies are <i>The Rink</i>, <i>Easy Street</i>, <i>The Cure</i>, <i>The Immigrant</i>, <i>Sunnyside</i>, <i>The Idle Class</i>, and the full-length masterpiece <i>The Kid</i>. During these years, Chaplin developed his Little Tramp character into the compassionate figure loved by audiences around the world. People around the world could identify with the Little Tramp and were inspired by his eternal optimism. Chaplin perfected his unique style. He combined acrobatic grace, expressive gestures, and flawless comic timing.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F1";
+const LESSON_NUM = 111;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Final Test 1";
+const QUESTIONS = [
+{"q": "Read this sentence from the passage. <i>No one has left a more <b>indelible</b> mark on film than Charlie Chaplin.</i> In this sentence, <b>indelible</b> means", "o": ["permanent.", "honorable.", "charming.", "gifted."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Throughout his <b>prolific</b> fifty-year career, Chaplin was a beloved international star.</i> <b>Prolific</b> means abundantly", "o": ["talented.", "productive.", "successful.", "humorous."], "a": 1},
+{"q": "Read this sentence from the passage. <i>His <b>impeccable</b> comedic timing and cinematic skills came along just as movies were becoming an important art form.</i> In this sentence, <b>impeccable</b> means", "o": ["amazing.", "hilarious.", "flawless.", "extraordinary."], "a": 2},
+{"q": "Read this sentence from the passage. <i>With his <b>irrepressible</b> &ldquo;Little Tramp&rdquo; character, always clad in a derby hat and loose-fitting pants, Chaplin showed the world that humor was the true international language.</i> In this sentence, <b>irrepressible</b> means", "o": ["unforgettable.", "incapable of being held back.", "internationally known.", "shy and curious."], "a": 1},
+{"q": "Read these words from the passage. <i>. . . and, apparently, she <b>bequeathed</b> to Chaplin her talents for humor, singing, and dancing.</i> This sentence means that Chaplin's mother", "o": ["encouraged Chaplin to develop his talents.", "passed her talents down to Chaplin.", "demonstrated her humor, singing, and dancing to Chaplin.", "took Chaplin to see comedians, singers, and dancers."], "a": 1},
+{"q": "Read this sentence from the passage. <i>As a child, Chaplin developed an <b>ardent</b> love for performing.</i> An <b>ardent</b> love is", "o": ["shy.", "gentle.", "secret.", "passionate."], "a": 3},
+{"q": "Read this sentence from the passage. <i>At first Chaplin worked for a <b>pittance</b> as a performer in assorted dance troupes and musical theater companies.</i> In this sentence, <b>pittance</b> means", "o": ["a very small amount of money.", "room and board.", "an adequate amount of money.", "theatrical manager."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Sennett was impressed with Chaplin's <b>agile</b> manner on stage and knew that he had found a great talent.</i> In this sentence, <b>agile</b> means", "o": ["ability to move quickly and easily.", "funny.", "calm and composed.", "serious."], "a": 0},
+{"q": "Read this sentence from the passage. <i>A new <b>epoch</b> in screen comedy was about to begin.</i> In this sentence, an <b>epoch</b> means", "o": ["an actor.", "a movie.", "an era.", "a style."], "a": 2},
+{"q": "Read this sentence from the passage. <i>He then starred in a string of films, most of them <b>vignettes</b>.</i> In this sentence, <b>vignettes</b> means", "o": ["short movies that provide a clear picture.", "short poems that provide a clear picture.", "small paintings with remarkable details.", "small sculptures with remarkable details."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Chaplin, the <b>indefatigable</b> genius, turned out hit after hit.</i> In this sentence, <b>indefatigable</b> means", "o": ["amazing.", "amiable.", "brilliant.", "tireless."], "a": 3},
+{"q": "Read these words from the passage. <i>Among his most <b>renowned</b> early comedies are The Rink, Easy Street . . .</i> In this sentence, <b>renowned</b> means", "o": ["extraordinary.", "enjoyable.", "famous.", "skillful."], "a": 2}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

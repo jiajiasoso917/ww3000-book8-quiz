@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Final Test 2 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Final Test 2 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F2 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Charlie Chaplin, Part 2</h2>
+    <p>By the 1920s, Charlie Chaplin was one of the most famous and <b>affluent</b> movie stars in the world. Although he had no trouble finding well-paying work with various studios, Chaplin wanted to have complete freedom to control his work. Along with a few other big stars, he formed United Artists. It was the first film studio owned and operated by actors. Several <b>sublime</b> classics followed, including <i>The Gold Rush</i>, <i>The Circus</i>, <i>City Lights</i>, and <i>Modern Times</i>. Although talking pictures were introduced in 1928, Chaplin feared that speech would detract from his Little Tramp character. He resisted making talking pictures until 1940. In that year, he made <i>The Great Dictator</i>, which ridiculed Adolf Hitler at the beginning of World War II. He won three Oscars for <i>The Great Dictator</i>, but waited seven years before releasing his next picture, <i>Monsieur Verdoux</i>. His next picture was <i>Limelight</i>, a look back to the music hall world of his youth.</p>
+    <p><i>Limelight</i>, made in 1952, was the last film Chaplin made in America. During the 1950s, some politicians tried to <b>discredit</b> Chaplin. Their <b>strident</b> voices accused him of disloyalty to the United States. The FBI collected over 1,900 pages of information on Chaplin. All of Chaplin&rsquo;s <b>prestige</b> couldn&rsquo;t protect him from these unfair attacks, and he became lonely and depressed. In the end, Chaplin <b>renounced</b> America, settling permanently in Switzerland with his wife, Oona, and their children.</p>
+    <p>Before he retired, Chaplin&rsquo;s film career <b>culminated</b> with <i>A King in New York</i> (1957) and <i>A Countess from Hong Kong</i> (1967). He spent his final years writing his <b>memoirs</b>, composing music for his films, and enjoying a happy family life. In 1972 he briefly returned to the United States to receive several tributes, including a special Academy Award. On Oscar night that year, he earned a thunderous <b>ovation</b> for his remarkable contributions to the film industry. Charlie Chaplin died on Christmas Day in 1977 at the age of eighty-eight.</p>
+    <p>Today, Chaplin&rsquo;s <b>legacy</b> is admired the world over. <b>Connoisseurs</b> of film readily acknowledge Chaplin as one of the greatest screen artists of all time. His <b>innovations</b> in film comedy, blending broad physical antics with tender emotion, have never been equaled. Thanks to movies and the Internet, audiences today continue to laugh at the Little Tramp. Nearly one hundred years after he first appeared, this charming character remains one of the world&rsquo;s most enduring screen personalities.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F2";
+const LESSON_NUM = 112;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Final Test 2";
+const QUESTIONS = [
+{"q": "Chaplin became famous and <b>affluent</b>. An <b>affluent</b> person is very", "o": ["rich.", "talented.", "well-loved.", "well-educated."], "a": 0},
+{"q": "The passage states that many of Chaplin's movies are <b>sublime</b>. <b>Sublime</b> means", "o": ["innovative.", "worth examining.", "absolutely splendid.", "difficult to understand."], "a": 2},
+{"q": "During the 1950s, some politicians tried to <b>discredit</b> Chaplin. This means that they tried to", "o": ["make him pay higher taxes.", "hire him to make speeches for them.", "steal his acting secrets.", "ruin his reputation."], "a": 3},
+{"q": "<b>Strident</b> voices are", "o": ["harsh.", "heroic.", "low and gentle.", "deep and melodious."], "a": 0},
+{"q": "Chaplin's <b>prestige</b> could not protect him from unfair accusations. His <b>prestige</b>", "o": ["was his film career.", "was the respect he had earned for his accomplishments.", "were his family, friends, and colleagues in the movie business.", "were the politicians who were on his side."], "a": 1},
+{"q": "Chaplin <b>renounced</b> America and went to live in Switzerland. This means that he", "o": ["rejected or gave up America.", "chose never to come back to America.", "forgot America.", "happily left America."], "a": 0},
+{"q": "In the passage, <b>culminated</b> means", "o": ["destroyed itself.", "slipped away.", "began triumphantly.", "reached its climax."], "a": 3},
+{"q": "When Chaplin wrote his <b>memoirs</b>, he wrote", "o": ["a how-to article about the movie business.", "a fictional story about actors and actresses.", "about his own personal experiences.", "a group of poems about silent films."], "a": 2},
+{"q": "An <b>ovation</b> is", "o": ["a few people clapping.", "long and loud applause.", "something new.", "something original."], "a": 1},
+{"q": "In the passage, &ldquo;Chaplin's <b>legacy</b>&rdquo; means", "o": ["the money that Chaplin left to his family in his will.", "the gifts, such as his films, that Chaplin passed down to those who came after him.", "the property that Chaplin owned at the time of his death.", "the memoirs that Chaplin wrote about his life."], "a": 1},
+{"q": "<b>Connoisseurs</b> of film are", "o": ["famous movie stars.", "wealthy movie producers.", "people with extensive knowledge of film.", "people who have seen most of the latest movies."], "a": 2},
+{"q": "<b>Innovations</b> in film comedy", "o": ["always receive loud and long applause.", "are actors who appear in movie comedies.", "are new or original ideas or changes in film comedy.", "are rules that most film directors follow when making comedies."], "a": 2}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Midterm Test 1 (Lessons 1&ndash;10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Midterm Test 1 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M1 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Cinderella</h2>
+    <p>Once upon a time, there was a wealthy couple with a wonderful young daughter. Sadly, the girl's mother died, and after several years had <b>elapsed</b>, her father remarried. His second wife was a widow with two daughters. All three women were proud, selfish, and mean-spirited, whereas the gentleman's own daughter had a sweet <b>disposition</b>. Because the girl's charming personality made her stepsisters appear even more vulgar, her stepmother despised her, and she put the young girl to work as a household servant, scrubbing pots and tending the fire. Her father would have intervened, but he, too, died soon after his remarriage. In the evenings the poor girl would sit in the chimney corner upon the cinders, so her unkind stepsisters <b>dubbed</b> her Cinderella. Because her mother had taught her to be clean and tidy, Cinderella's <b>slovenly</b> appearance humiliated her, which made it doubly <b>excruciating</b> to be called by the derisive nickname.</p>
+    <p>One day the country's king announced a birthday celebration for his son. All members of the social <b>elite</b> received invitations to a ball. For weeks, Cinderella's stepsisters talked of nothing but beautiful gowns and fancy hairstyles. When Cinderella timidly asked whether she was invited, her stepmother sneered, telling Cinderella that it would be <b>unseemly</b> to bring a dirty, ragged girl to the palace. As the family set off for the ball in their finest clothes, Cinderella felt a <b>pang</b> of loneliness and despair.</p>
+    <p>As she sat weeping, Cinderella heard a melodious voice. "Well, my dear, isn't it time you were off to the ball?" There stood a radiant old woman, Cinderella's fairy godmother. The talented fairy quickly transformed a pumpkin into a luxurious coach, six gray mice into dapple-gray horses, a fat white rat into a jolly old coachman, and six slithering lizards into footmen in fine clothes. "Our preparations are complete," the fairy godmother announced.</p>
+    <p>Poor Cinderella stared down at her ragged clothing. She spoke in a <b>tremulous</b> voice, holding back tears. "Dear Godmother, I'm not ungrateful, but I can't go to the ball <b>clad</b> in this ragged dress."</p>
+    <p>"Of course not!" laughed the fairy godmother. She touched the girl lightly with her wand, instantly transforming her rags into a shimmering gold and silver gown. On the girl's feet were sparkling glass slippers.</p>
+    <p>As Cinderella set off for the ball, her fairy godmother cautioned her to leave the palace before midnight. At the stroke of twelve o'clock, her coach would become a pumpkin once more, her horses and servants would change back into rodents and reptiles, and her gown would melt into rags.</p>
+    <p>At the ball, the prince fell in love with Cinderella at first sight. All evening he would dance with no one else. Cinderella had such a wonderful time that she forgot to watch the clock. She was eating supper with the prince when she heard the clock begin to strike twelve. Fleeing down the palace steps, she accidentally stepped out of one of her glass slippers. On the last stroke of midnight, her waiting coach disappeared. There sat a large orange pumpkin surrounded by a little group of mice, lizards, and a fat white rat. In rags once again, the girl ran home in the dark. All she had as a <b>memento</b> of the enchanted evening was the remaining glass slipper.</p>
+    <p>Months later the family heard a <b>fanfare</b> of trumpets and a loud knock at the door. The prince and his servant were going from house to house, searching for the owner of the glass slipper. Each stepsister tried to wedge her huge foot into the tiny shoe, but to no avail. Finally the servant noticed Cinderella and persuaded her to try the shoe on. Her dainty foot slid easily into the slipper. Shyly, Cinderella took from her pocket the slipper's mate and slipped it on her other foot. "At last!" cried the prince, embracing her.</p>
+    <p>Cinderella and the prince were married and lived happily ever after. The new princess treated her stepmother and stepsisters far better than they deserved by inviting them to the palace once a year for tea.</p>
+    <p><small>* adapted from the fairy tale by Charles Perrault</small></p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M1";
+const LESSON_NUM = 101;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Midterm Test 1";
+const QUESTIONS = [
+{"q": "In this passage, <b>elapsed</b> means", "o": ["neglected.", "passed by.", "journeyed.", "expired."], "a": 1},
+{"q": "Cinderella had a sweet <b>disposition</b>. Which is a SYNONYM for <b>disposition</b>?", "o": ["voice", "temperament", "smile", "appearance"], "a": 1},
+{"q": "In this passage, <b>dubbed</b> means", "o": ["described.", "gave a title to.", "gave a nickname to.", "scrubbed."], "a": 2},
+{"q": "Cinderella felt humiliated by her own <b>slovenly</b> appearance. Which is an ANTONYM for <b>slovenly</b>?", "o": ["tidy", "beautiful", "tasteful", "everyday"], "a": 0},
+{"q": "Cinderella found her nickname <b>excruciating</b>. She found it", "o": ["physically painful.", "emotionally painful.", "friendly.", "unfair."], "a": 1},
+{"q": "The <b>elite</b> are people who", "o": ["are kings and queens.", "are talkative and pleasant at parties.", "live in a certain kingdom.", "enjoy superior status to others."], "a": 3},
+{"q": "Cinderella's stepmother said it would be <b>unseemly</b> for the girl to attend the ball. Which is a SYNONYM for <b>unseemly</b>?", "o": ["inconvenient", "unnecessary", "inappropriate", "overwhelming"], "a": 2},
+{"q": "A <b>pang</b> is a", "o": ["hope.", "dream.", "sudden painful feeling.", "sudden decision to fight."], "a": 2},
+{"q": "Cinderella spoke to her godmother in a <b>tremulous</b> voice. Which is a SYNONYM for <b>tremulous</b>?", "o": ["trembling", "joyful", "hopeful", "disappointed"], "a": 0},
+{"q": "Cinderella was <b>clad</b> in rags. Which is a SYNONYM for <b>clad</b>?", "o": ["dressed", "humiliated", "covered", "shivering"], "a": 0},
+{"q": "Cinderella kept a glass slipper as a <b>memento</b>. Which is a SYNONYM for <b>memento</b>?", "o": ["decoration", "souvenir", "safeguard", "talisman"], "a": 1},
+{"q": "What does <b>fanfare</b> mean in this passage?", "o": ["any showy display", "a large fan carried at a ball", "a sounding of trumpets", "a drum roll"], "a": 2}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>
