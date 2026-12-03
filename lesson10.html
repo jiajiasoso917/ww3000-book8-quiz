@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 10 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 10 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L10 &nbsp;·&nbsp; Questions: 22 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L10";
+const LESSON_NUM = 10;
+const QUESTIONS = [
+{"q": "An atrocity is an act of great", "o": ["cruelty.", "ignorance.", "leadership.", "cleverness."], "a": 0},
+{"q": "The elite are people who", "o": ["live in apartment buildings.", "have superior status to others.", "have graduated from high school.", "are less fortunate than others."], "a": 1},
+{"q": "To wreak your anger is to", "o": ["grow even angrier.", "calmly explain why you are angry.", "express it.", "feel ashamed of it."], "a": 2},
+{"q": "Who is most likely to live under abject conditions?", "o": ["someone who is artistic", "someone who is living on the street", "someone who is brilliant", "someone who is well educated"], "a": 1},
+{"q": "Monya spoke a French dialect with her parents when she was growing up. Monya spoke", "o": ["grammatically perfect French.", "a mix of French and Spanish.", "just a few French phrases that she learned from her grandparents.", "a special form of French with its own grammar, pronunciation, and vocabulary."], "a": 3},
+{"q": "Find a SYNONYM for each bold word. wreaked", "o": ["inflicted", "squeaked", "stank", "destroyed"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. abject", "o": ["typical", "whiny", "urgent", "wretched"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. advocated", "o": ["provoked", "employed", "defended", "organized"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. atrocious", "o": ["dishonest", "cruel", "incorrect", "forceful"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. commemorate", "o": ["recite", "memorize", "remember", "depict"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. dire", "o": ["challenging", "accidental", "inconvenient", "desperate"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. flagrant", "o": ["flowery", "odorous", "offensive", "amazing"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. muted", "o": ["invited", "softened", "rebelled", "felt"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. reprisal", "o": ["retaliation", "repetition", "award", "opening"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. turmoil", "o": ["pain", "anger", "confusion", "fury"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. advocate", "o": ["bystander", "opponent", "leader", "child"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. enhanced", "o": ["joined", "freed", "diminished", "widened"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. languished", "o": ["flattened", "quieted", "dehydrated", "flourished"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. mute", "o": ["talkative", "eager", "thoughtful", "cooperative"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. razed", "o": ["devoured", "lowered", "toiled", "rebuilt"], "a": 3},
+{"q": "excellent : good ::", "o": ["atrocious : deed", "atrocious : bad", "atrocious : unusual", "atrocious : appalling"], "a": 1},
+{"q": "wealthy : poor ::", "o": ["elite : fancy", "elite : humble", "elite : superior", "elite : force"], "a": 1},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

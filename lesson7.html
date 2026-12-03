@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 7 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 7 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L7 &nbsp;·&nbsp; Questions: 26 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L7";
+const LESSON_NUM = 7;
+const QUESTIONS = [
+{"q": "Clarice has claustrophobia. She is afraid of", "o": ["flying.", "heights.", "reptiles and amphibians.", "small, enclosed spaces."], "a": 3},
+{"q": "To condescend is to behave in", "o": ["an outgoing and friendly manner.", "an offensively superior manner.", "a polite but cool manner.", "a sarcastic, mocking manner."], "a": 1},
+{"q": "A contingent plan is one that", "o": ["is considered successful.", "may be carried out.", "will not be used.", "is considered unsuccessful."], "a": 1},
+{"q": "Eli received a deluge of e-mail messages. This means that he received", "o": ["many, many e-mail messages.", "two e-mail messages.", "no e-mail messages at all.", "the usual number of e-mail messages."], "a": 0},
+{"q": "A fledgling is", "o": ["a reckless young person.", "a hopeful job seeker.", "an inexperienced young person.", "a hospital patient."], "a": 2},
+{"q": "When would you expect to hear fanfare?", "o": ["when a customer walks into a store", "when a king or queen enters a room", "when a movie begins", "when a doorbell rings"], "a": 1},
+{"q": "The princess would not condescend to live anywhere but her castle. The princess", "o": ["was forced to live in the castle.", "thought that no place but the castle was good enough for her.", "would not let anyone else live in the castle.", "had another home besides the castle."], "a": 1},
+{"q": "Find a SYNONYM for each bold word. condescending", "o": ["haughty", "humble", "welcoming", "fearful"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. inanity", "o": ["hunger", "foolishness", "cowardice", "malice"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. colleague", "o": ["team", "fathom", "coworker", "message"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. contingent", "o": ["conditional", "contented", "massive", "mountainous"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. daunted", "o": ["discouraged", "haunted", "destroyed", "shocked"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. deluge", "o": ["sled", "ending", "flood", "wind"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. dubbed", "o": ["stupefied", "informed", "drowned", "nicknamed"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. fanfare", "o": ["display", "motion", "outcry", "complaint"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. fledgling", "o": ["clumsy", "dangerous", "untidy", "untested"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. inane", "o": ["insane", "silly", "unusual", "inaudible"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. mettle", "o": ["courage", "attractiveness", "kindness", "intelligence"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. replica", "o": ["reason", "model", "knickknack", "toy"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. contingent", "o": ["battle", "navy", "group", "leader"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. daunting", "o": ["fatal", "horrifying", "boring", "intimidating"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. deluged", "o": ["contacted", "embraced", "overwhelmed", "expelled"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. dispelled", "o": ["eliminated", "healed", "corrected", "gathered"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. negligible", "o": ["careful", "overwhelming", "alert", "positive"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. protract", "o": ["expand", "widen", "endanger", "shorten"], "a": 3},
+{"q": "puppy : dog ::", "o": ["fledgling : cat", "fledgling : bird", "fledgling : fish", "fledgling : lion"], "a": 1},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

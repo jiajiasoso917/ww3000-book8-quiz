@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 8 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 8 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L8 &nbsp;·&nbsp; Questions: 21 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L8";
+const LESSON_NUM = 8;
+const QUESTIONS = [
+{"q": "Banter is light, playful", "o": ["conversation.", "eating.", "wrestling.", "singing."], "a": 0},
+{"q": "To deploy troops is to", "o": ["recruit them into the armed services.", "train them for battle.", "arrange them in battle positions.", "arrange for them to leave the armed services."], "a": 2},
+{"q": "To grapple with a problem is to", "o": ["try to deal with it.", "discover it.", "solve it.", "avoid thinking about it."], "a": 0},
+{"q": "A pang is a sudden", "o": ["inspiration.", "sharp feeling of pain or distress.", "change of plans that occurs at the last moment.", "hailstorm."], "a": 1},
+{"q": "The manager deployed three of his best waiters to serve the large party. The manager", "o": ["put his three best waiters to work serving the party.", "introduced his three best waiters to the party.", "trained three new waiters for the job.", "hired three new waiters the night of the event."], "a": 0},
+{"q": "Which of these is azure?", "o": ["a glorious sunset", "a cloudless sky", "a mountain meadow", "a forest of pine trees"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. adept", "o": ["imaginative", "eager", "accustomed", "skilled"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. crucial", "o": ["fatal", "vital", "terrible", "plausible"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. fastidious", "o": ["hungry", "swift", "lucrative", "detail-oriented"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. grappled", "o": ["wrestled", "spotted", "mauled", "devoured"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. capacious", "o": ["deserted", "quiet", "cramped", "shabby"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. copious", "o": ["generous", "contrasting", "polite", "scanty"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. decelerate", "o": ["mourn", "harvest", "descend", "accelerate"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. facilitated", "o": ["pretended", "learned", "impeded", "failed"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. fastidious", "o": ["sluggish", "sleepy", "easygoing", "courageous"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. fitful", "o": ["steady", "sane", "forgiving", "incompetent"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. preceded", "o": ["halted", "struggled", "followed", "resisted"], "a": 2},
+{"q": "scarlet : apple ::", "o": ["azure : green", "azure : sea", "azure : sun", "azure : soil"], "a": 1},
+{"q": "visible : eyes ::", "o": ["audible : tongue", "audible : ears", "audible : nose", "audible : fingertips"], "a": 1},
+{"q": "scolding : stern ::", "o": ["bantering : bored", "bantering : furious", "bantering : complimentary", "bantering : playful"], "a": 3},
+{"q": "hammer : pounding ::", "o": ["grapple : grasping", "grapple : sawing", "grapple : measuring", "grapple : digging"], "a": 0},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

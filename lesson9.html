@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 9 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 9 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L9 &nbsp;·&nbsp; Questions: 25 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L9";
+const LESSON_NUM = 9;
+const QUESTIONS = [
+{"q": "Which of these materials would you be most likely to staple?", "o": ["blankets", "sheet metal", "cookies", "pieces of paper"], "a": 3},
+{"q": "Diversion is the act of turning", "o": ["away unqualified job seekers.", "aside from what you were doing.", "problems into solutions.", "a task over to another person."], "a": 1},
+{"q": "To abet a criminal is to", "o": ["follow the criminal.", "arrest the criminal.", "assist the criminal.", "report the criminal to the police."], "a": 2},
+{"q": "Which is a staple?", "o": ["a clothespin or paperclip", "a U-shaped fastener with sharp ends", "a bottle of glue or paste", "a pointed pushpin or thumbtack"], "a": 1},
+{"q": "Someone with an agile mind", "o": ["is suspicious of others.", "can think quickly and easily.", "is very good at math.", "has artistic talent."], "a": 1},
+{"q": "To divert a flood is to", "o": ["turn floodwaters aside.", "predict that one will occur.", "warn people that a flood is coming.", "prepare for the arrival of a flood."], "a": 0},
+{"q": "A country's staple crop is", "o": ["its most important crop.", "a crop grown only to export.", "an exotic crop grown in small quantities.", "a crop grown to make feed for animals."], "a": 0},
+{"q": "What kind of diversion might be offered at a child's birthday party?", "o": ["a chocolate cake", "gifts", "a clown", "lemonade"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. agile", "o": ["dangerous", "reckless", "conscientious", "nimble"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. allotted", "o": ["assigned", "gathered", "parked", "excused"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. balmy", "o": ["stormy", "windy", "mild", "sweltering"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. congregate", "o": ["rejoice", "duplicate", "socialize", "assemble"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. diverted", "o": ["irritated", "distributed", "entertained", "explained"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. humdrum", "o": ["boring", "musical", "rhythmic", "soothing"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. memento", "o": ["journal", "jacket", "farewell", "souvenir"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. query", "o": ["fear", "question", "comment", "idea"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. tumult", "o": ["anger", "concert", "race", "uproar"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. tumultuous", "o": ["watery", "grouchy", "turbulent", "rocky"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. unseemly", "o": ["smooth", "appropriate", "shiny", "generous"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. agility", "o": ["clumsiness", "kindness", "embarrassment", "untidiness"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. influx", "o": ["laziness", "stillness", "awkwardness", "departure"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. intricate", "o": ["ugly", "silent", "simple", "expensive"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. queried", "o": ["comforted", "protected", "replied", "facilitated"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. sporadic", "o": ["flexible", "regular", "humble", "ordinary"], "a": 1},
+{"q": "uncommon : delicacy ::", "o": ["bread : staple", "toxic : staple", "prolific : staple", "basic : staple"], "a": 3},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

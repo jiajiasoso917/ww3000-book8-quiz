@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 5 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 5 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L5 &nbsp;·&nbsp; Questions: 24 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L5";
+const LESSON_NUM = 5;
+const QUESTIONS = [
+{"q": "We embarked on our coast-to-coast trip in Portland, Oregon. In Portland, we", "o": ["began our journey.", "ended our journey.", "took a break from our journey.", "picked up some extra passengers."], "a": 0},
+{"q": "Which of these people would most likely be involved in a mutiny?", "o": ["dogs", "tow-truck drivers", "sailors", "ballet dancers"], "a": 2},
+{"q": "Which of these remarks would be considered audacious?", "o": ["\"Move over! I'm coming through!\"", "\"I think it's going to rain today.\"", "\"Could you please pass the salt?\"", "\"Be careful! Those stairs are dangerous.\""], "a": 0},
+{"q": "She makes a conscientious effort to work for various charities in the area. The work she does is", "o": ["boring and unsatisfactory.", "fun and adventurous.", "tiring and unimportant.", "principled and honest."], "a": 3},
+{"q": "A prudent decision is", "o": ["wise.", "boring.", "cowardly.", "studious."], "a": 0},
+{"q": "Why would a teacher rebuke students?", "o": ["for getting good grades on an exam", "for paying attention during class", "for planning a class field trip", "for not doing their homework"], "a": 3},
+{"q": "The speaker's comment really rankled me. Her comment made me feel", "o": ["supportive.", "irritated.", "confident.", "tricked."], "a": 1},
+{"q": "On which of these could you embark?", "o": ["a computer", "a grocery store", "a television", "a boat"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. audacious", "o": ["healthy", "hilarious", "daring", "spacious"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. confiscated", "o": ["seized", "arrested", "chased", "examined"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. conscientious", "o": ["scientific", "careful", "intelligent", "hostile"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. depicted", "o": ["framed", "colored", "inspected", "described"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. inkling", "o": ["stain", "suspicion", "problem", "interest"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. pilfer", "o": ["amuse", "tickle", "irritate", "steal"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. profuse", "o": ["artificial", "healthy", "abundant", "leafy"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. slovenly", "o": ["sweltering", "sleepy", "untidy", "disobedient"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. serene", "o": ["peaceful", "beautiful", "smooth", "green"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. mutinied", "o": ["devoured", "captured", "screeched", "rebelled"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. lackadaisical", "o": ["clumsy", "enthusiastic", "gloomy", "intelligent"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. profusion", "o": ["silence", "lack", "clarity", "shame"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. prudence", "o": ["enjoyment", "freedom", "welcome", "recklessness"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. rebuke", "o": ["compliment", "valley", "favor", "recovery"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. serenity", "o": ["eagerness", "nervousness", "destruction", "illness"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. audacity", "o": ["timidity", "laziness", "boredom", "dishonesty"], "a": 0},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

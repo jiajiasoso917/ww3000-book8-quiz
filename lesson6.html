@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 6 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 6 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L6 &nbsp;·&nbsp; Questions: 25 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L6";
+const LESSON_NUM = 6;
+const QUESTIONS = [
+{"q": "Mr. McNeal was arraigned for auto theft. This means that he", "o": ["faced auto theft charges in court.", "certainly stole a car.", "went to prison for stealing a car.", "did not actually steal a car."], "a": 0},
+{"q": "Mr. Chen's lawyer assimilated new facts about the case. This means that she", "o": ["tracked down some new facts about Mr. Chen's case.", "analyzed new facts about Mr. Chen's case and proved them false.", "took in new facts and combined them with other facts about the case.", "figured out how to use new facts to win Mr. Chen's case."], "a": 2},
+{"q": "Talent, skill, and hours of practice conspired to win the game for the Kangaroos. In this sentence, conspired means", "o": ["schemed.", "joined together.", "made it difficult.", "made it impossible."], "a": 1},
+{"q": "Who would be most likely to wear shackles?", "o": ["members of the audience at a play", "prisoners", "guards", "zookeepers"], "a": 1},
+{"q": "Sara's mother interrogated her when she got home late. Sara's mother", "o": ["asked her many thorough questions.", "grounded her.", "fixed her a meal.", "read her a story."], "a": 0},
+{"q": "The man was lionized after he rescued the baby from a burning building. The man was", "o": ["given a medal.", "treated like a celebrity.", "taken to the hospital.", "thanked by the child's parents."], "a": 1},
+{"q": "Find a SYNONYM for each bold word. apprehended", "o": ["chased", "accused", "charged", "arrested"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. bizarre", "o": ["high-pitched", "attractive", "unusual", "cruel"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. calamity", "o": ["disaster", "rescue", "disagreement", "prank"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. conspired", "o": ["sweated", "whispered", "plotted", "grouped"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. elapsed", "o": ["galloped", "passed", "stopped", "rushed"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. conspiracy", "o": ["plot", "meeting", "outline", "proposal"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. apprehend", "o": ["analyze", "understand", "describe", "question"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. sweltered", "o": ["froze", "lounged", "shrank", "strolled"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. anarchy", "o": ["kindness", "silence", "discipline", "generosity"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. calamitous", "o": ["flat", "fortunate", "attractive", "timid"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. dissension", "o": ["admiration", "rising", "harmony", "sense"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. meticulous", "o": ["haughty", "abrasive", "mismatched", "sloppy"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. shackled", "o": ["frail", "vulnerable", "liberated", "cheerful"], "a": 2},
+{"q": "previous : earlier ::", "o": ["imminent : soon", "imminent : later", "imminent : historical", "imminent : now"], "a": 0},
+{"q": "education : teaching ::", "o": ["interrogation : police", "interrogation : formality", "interrogation : questioning", "interrogation : response"], "a": 2},
+{"q": "prejudice : tolerance ::", "o": ["shackles : prison", "shackles : handcuffs", "shackles : oppression", "shackles : freedom"], "a": 3},
+{"q": "freezing : cold ::", "o": ["sweltering : hot", "sweltering : weather", "sweltering : suffering", "sweltering : sweating"], "a": 0},
+{"q": "blend : crowd ::", "o": ["assimilate : generation", "assimilate : family", "assimilate : population", "assimilate : university"], "a": 2},
+{"q": "drought : water ::", "o": ["anarchy : government", "anarchy : intelligence", "anarchy : courage", "anarchy : history"], "a": 0},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

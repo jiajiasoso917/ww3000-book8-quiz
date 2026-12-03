@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 4 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 4 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L4 &nbsp;·&nbsp; Questions: 27 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L4";
+const LESSON_NUM = 4;
+const QUESTIONS = [
+{"q": "Melanie's dream haunted her. This means that her dream", "o": ["was about a ghost.", "visited her every night.", "took place in a haunted house.", "stayed in her mind continually."], "a": 3},
+{"q": "To take something amiss is to", "o": ["carry it with you.", "take it the wrong way.", "give it to someone as a gift.", "take it far away."], "a": 1},
+{"q": "People said that a spirit haunted the house on the hill. They said that", "o": ["a ghost appeared in the house.", "visitors frequently came to the house.", "they could not stop thinking about the house.", "most of their dreams were about the house."], "a": 0},
+{"q": "Which is likely to include sage?", "o": ["a sauce", "a book", "a game", "a conversation"], "a": 0},
+{"q": "Which is most likely to express profound ideas?", "o": ["a television commercial", "a book by a great scholar", "a street sign", "instructions for making spaghetti"], "a": 1},
+{"q": "David loved horses, so he haunted the local stables. This means that David", "o": ["was a ghost.", "thought about the stables every day.", "visited the stables frequently.", "dreamed about the stables each night."], "a": 2},
+{"q": "Find a SYNONYM for each bold word. abhorred", "o": ["shivered", "preferred", "explored", "detested"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. affable", "o": ["pleasant", "hilarious", "edible", "drinkable"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. amiss", "o": ["strong", "feminine", "wrong", "fancy"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. despondent", "o": ["watery", "disgusting", "communicative", "discouraged"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. entreated", "o": ["favored", "begged", "donated", "enjoyed"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. impelled", "o": ["expelled", "propelled", "improved", "imported"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. profound", "o": ["scenic", "preferred", "deep", "mournful"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. recluse", "o": ["pioneer", "hermit", "tourist", "teacher"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. reverberated", "o": ["expanded", "exploded", "shouted", "echoed"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. sage", "o": ["wise", "flashy", "delicious", "plain"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. tremulous", "o": ["dewy", "quiet", "shaking", "sobbing"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. impelled", "o": ["urged", "distressed", "wrote", "informed"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. abhorrent", "o": ["generous", "appealing", "informative", "patient"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. affability", "o": ["stupidity", "greed", "elegance", "hostility"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. entreaty", "o": ["war", "command", "theft", "strength"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. interminable", "o": ["plain", "easy", "free", "quick"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. irascible", "o": ["even-tempered", "frail", "smooth", "temporary"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. reclusive", "o": ["generous", "social", "helpful", "common"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. tremulous", "o": ["bold", "boring", "scenic", "deep"], "a": 0},
+{"q": "hermit : partygoer ::", "o": ["sage : herb", "sage : wise", "sage : wisdom", "sage : fool"], "a": 3},
+{"q": "chat : friendly ::", "o": ["tirade : lengthy", "tirade : tedious", "tirade : sorrowful", "tirade : angry"], "a": 3},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

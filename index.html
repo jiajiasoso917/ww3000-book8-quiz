@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 1 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 1 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L1 &nbsp;·&nbsp; Questions: 32 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L1";
+const LESSON_NUM = 1;
+const QUESTIONS = [
+{"q": "Which is an example of someone with resilience?", "o": ["someone who gets good grades in school", "someone who is a very talented artist and writer", "someone who gets well quickly after an illness", "someone who is able to memorize facts easily"], "a": 2},
+{"q": "In the spring, our town has a pervasive scent of flowers blooming. This means that the scent", "o": ["is lovely.", "is unpleasant.", "can be smelled throughout town.", "is too sweet."], "a": 2},
+{"q": "Drivers experienced a rebuff as they traveled down the highway. The highway was", "o": ["many lanes wide.", "closed due to a landslide.", "the quickest route to the nearest city.", "recently paved."], "a": 1},
+{"q": "Our puppy is avid for our attention. This means that she", "o": ["is greedy for attention.", "stands at attention.", "doesn't obey commands.", "is very obedient."], "a": 0},
+{"q": "From his brusqueness on the phone, I could tell that Dan was upset. Dan spoke", "o": ["absentmindedly.", "in a silly way.", "abruptly.", "about unfamiliar topics."], "a": 2},
+{"q": "When people demean themselves they", "o": ["cause others to disrespect them.", "get ready to face a challenge.", "brag about their accomplishments.", "think they are better than other people."], "a": 0},
+{"q": "To evoke a response means to", "o": ["expect a response.", "produce a response.", "hope for a response.", "reject a response."], "a": 1},
+{"q": "I was in excruciating pain after I fell and broke my leg. The pain was", "o": ["mild.", "due to an accident.", "extreme.", "bearable."], "a": 2},
+{"q": "To inaugurate someone is to", "o": ["elect that person to office in a landslide victory.", "install that person in office in a formal ceremony.", "ask that person to run for office.", "invite that person to a dinner party at the White House."], "a": 1},
+{"q": "The movie's music and costumes are evocative of London in the 1960s. This means that the music and costumes", "o": ["were created in London during the 1960s.", "were probably not created in London during the 1960s.", "are very different from those of 1960s London.", "help viewers imagine London during the 1960s."], "a": 3},
+{"q": "When soldiers rebuff an attack they", "o": ["call off the attack.", "drive their enemy back.", "declare an end to the war.", "flee from their enemy."], "a": 1},
+{"q": "Merriment pervades our town during the holidays. To pervade means to", "o": ["light up.", "appear in some parts.", "interrupt.", "spread throughout."], "a": 3},
+{"q": "Rosemary has been through some hard times, but she is resilient enough to", "o": ["recover and move on with her life.", "feel very depressed for a long time.", "feel very angry with those who caused her troubles.", "understand other people's pain."], "a": 0},
+{"q": "Where would you be likely to encounter air turbulence?", "o": ["in a hotel", "in a classroom", "on an airline flight", "in a large auditorium"], "a": 2},
+{"q": "Which of these is most resilient after you stretch it?", "o": ["modeling clay", "a cotton sock", "a rubber band", "a piece of paper"], "a": 2},
+{"q": "What is an inauguration?", "o": ["a formal installation ceremony", "a formal political announcement", "the end of a person's political career", "a formal dance for the president of the United States"], "a": 0},
+{"q": "Which describes a period of turbulence?", "o": ["an uneventful time", "a time when people make great progress", "a long-ago time", "a time of great disturbance"], "a": 3},
+{"q": "Which of these might lose its resilience?", "o": ["a hair elastic that has been used too many times", "a boulder sitting in a rushing river", "an image on a computer screen", "a set of dishes that has been washed many times"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The Civil War was a turbulent time in United States history.", "o": ["chaotic", "glorious", "fascinating", "triumphant"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The ballet student tried to emulate famous ballerinas like Suzanne Farrell.", "o": ["praise", "criticize", "imitate", "contact"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. The sergeant's brusque orders made the soldier nervous.", "o": ["many", "insulting", "casual", "gruff"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. When Aaron asked her to the party, Melissa rebuffed his invitation.", "o": ["considered", "questioned", "overlooked", "rejected"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. Who is the proprietor of the new store at Oak Square?", "o": ["owner", "clerk", "supplier", "employee"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. Author Mary Ann Evans's pseudonym was George Eliot.", "o": ["husband", "pen name", "nephew", "nickname"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. It is demeaning to have to beg for an invitation.", "o": ["courageous", "degrading", "silly", "obnoxious"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Certain songs evoke Mr. Raymer's college days.", "o": ["recall", "brighten", "surpass", "spoil"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Taylor is an avid baseball fan.", "o": ["uninterested", "hometown", "longtime", "unusual"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Mr. Lu wrote a concise memo.", "o": ["fascinating", "essential", "wordy", "interesting"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. Last month we inaugurated a new school system.", "o": ["organized", "discussed", "terminated", "developed"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. It is despicable to steal people's property.", "o": ["questionable", "honorable", "understandable", "cowardly"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. The Huge Corporation's offer to buy the Petite Company met with a rebuff.", "o": ["snag", "acceptance", "evasion", "problem"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. The small boat sailed on a turbulent sea.", "o": ["gray-green", "foamy", "calm", "salty"], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

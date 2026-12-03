@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 2 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 2 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L2 &nbsp;·&nbsp; Questions: 32 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L2";
+const LESSON_NUM = 2;
+const QUESTIONS = [
+{"q": "To derive a piece of information is to", "o": ["read about it.", "write about it.", "obtain it through reasoning.", "obtain it from the Internet."], "a": 2},
+{"q": "To electrify a home is to equip it with", "o": ["a swimming pool.", "solar heating.", "gas heating.", "electricity."], "a": 3},
+{"q": "A store's inventory is", "o": ["its stock of items on hand.", "the kinds of items it sells.", "its location.", "its staff of employees."], "a": 0},
+{"q": "A grimace is a facial expression that shows", "o": ["shocked surprise.", "peaceful contentment.", "pain, contempt, or disgust.", "disappointment."], "a": 2},
+{"q": "An endeavor is a serious", "o": ["discussion.", "crime.", "error of judgment.", "effort to reach a goal."], "a": 3},
+{"q": "Abrasion is the process of", "o": ["wearing or rubbing away through friction.", "climbing to a higher elevation.", "becoming disorganized through lack of leadership.", "building up layers of soil over time."], "a": 0},
+{"q": "When a patient suffers from dehydration, his or her body needs", "o": ["exercise.", "fresh air.", "food.", "water."], "a": 3},
+{"q": "Robin derives enjoyment from exercising. In this sentence, derives means", "o": ["gives others.", "gets.", "wishes she could get.", "does not expect to get."], "a": 1},
+{"q": "When might someone step gingerly?", "o": ["when dancing to loud music", "when trying to avoid broken glass", "when hurrying to catch a bus", "when strolling happily through the park"], "a": 1},
+{"q": "Which is abrasive?", "o": ["sandpaper", "clay", "plastic wrap", "mashed potatoes"], "a": 0},
+{"q": "The fabric of the couch simulates leather. This means that the fabric", "o": ["is real leather.", "doesn't look anything like leather.", "is leather printed with a pattern.", "is made to look and feel like leather."], "a": 3},
+{"q": "Find a SYNONYM for each bold word. abrasive", "o": ["clever", "commanding", "harsh", "strong"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. clad", "o": ["joyous", "checkered", "sheltered", "clothed"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. dehydrated", "o": ["dried", "roasted", "boiled", "fried"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. electrified", "o": ["embarrassed", "thrilled", "discouraged", "irritated"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. endeavored", "o": ["attempted", "journeyed", "battled", "forced"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. gingerly", "o": ["obediently", "generously", "cheerfully", "cautiously"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. gruesome", "o": ["sneaky", "horrible", "slimy", "huge"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. inventory", "o": ["laboratory", "group", "list", "invention"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. succumb", "o": ["yield", "approach", "groom", "pamper"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. surmised", "o": ["examined", "supposed", "smiled", "surprised"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. succumbed", "o": ["lingered", "died", "tumbled", "exploded"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. simulated", "o": ["hid", "showed", "inquired", "pretended"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. corroborate", "o": ["disrupt", "disentangle", "disprove", "distrust"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. cursory", "o": ["comfortable", "polite", "elegant", "lengthy"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. simulated", "o": ["genuine", "valuable", "shiny", "beautiful"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. dehydrated", "o": ["plump", "satisfied", "strong", "soaked"], "a": 3},
+{"q": "laceration : cut ::", "o": ["abrasion : bruise", "abrasion : scrape", "abrasion : break", "abrasion : injection"], "a": 1},
+{"q": "inquired : asked ::", "o": ["inventoried : created", "inventoried : listed", "inventoried : experimented", "inventoried : purchased"], "a": 1},
+{"q": "duplication : copying ::", "o": ["simulation : flying", "simulation : driving", "simulation : imitating", "simulation : genuine"], "a": 2},
+{"q": "proof : evidence ::", "o": ["surmise : guess", "surmise : declaration", "surmise : proposal", "surmise : idea"], "a": 0},
+{"q": "scowl : anger ::", "o": ["grimace : pain", "grimace : contentment", "grimace : surprise", "grimace : shyness"], "a": 0},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

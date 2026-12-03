@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 3 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 3 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L3 &nbsp;·&nbsp; Questions: 30 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L3";
+const LESSON_NUM = 3;
+const QUESTIONS = [
+{"q": "To modify a law is to", "o": ["pass it swiftly.", "obey it reluctantly.", "make it less severe.", "disobey it on purpose."], "a": 2},
+{"q": "A pivot is someone", "o": ["on whom others depend.", "who plays tricks on others.", "who seems happy most of the time.", "whom others dislike or distrust."], "a": 0},
+{"q": "A generation is the average length of time between", "o": ["the birth of parents and their children.", "space shuttle launches.", "the summer and winter Olympics.", "U.S. presidential elections."], "a": 0},
+{"q": "The baby boom generation is", "o": ["a kind of preschool or kindergarten.", "a popular rock-and-roll band of the 1960s.", "the length of time between the Great Depression and the fall of the Berlin Wall.", "a large group of people born after World War II ended."], "a": 3},
+{"q": "The Hurleys want to instill good values in their son. This means that they want", "o": ["to believe that their son has good values.", "to teach good values to their son little by little.", "to find out if their son has good values.", "their son to learn good values in school."], "a": 1},
+{"q": "The same idea recurred to Dan several times this week. This means that", "o": ["several different people had the same idea.", "Dan kept forgetting the idea.", "the same idea kept coming into Dan's mind.", "Dan thought of several solutions to the same problem."], "a": 2},
+{"q": "There were three generations at the Arroyo family reunion. This means that", "o": ["only three children were there.", "children, parents, and grandparents were there.", "aunts, uncles, and pets were there.", "moms, dads, and kids were there."], "a": 1},
+{"q": "Which of these has a pivot?", "o": ["a swivel chair", "a granite boulder", "a spoon", "a mountain lion"], "a": 0},
+{"q": "A white cat jumped nimbly onto the garage roof. In this sentence, which word modifies the word jumped?", "o": ["nimbly", "cat", "white", "roof"], "a": 0},
+{"q": "Combustion means \"burning.\" Which describes spontaneous combustion?", "o": ["A woman strikes a match to light a candle flame.", "A man puts another log on a blazing fire.", "A boy gathers kindling for a campfire.", "In a deserted garage, a pile of oily rags bursts into flames."], "a": 3},
+{"q": "Find a SYNONYM for each bold word. conjecture", "o": ["proposal", "proof", "surmise", "fantasy"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. disposition", "o": ["trait", "opinion", "excuse", "temperament"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. encompass", "o": ["point", "guide", "enclose", "accompany"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. guile", "o": ["trickery", "contentment", "kindness", "depression"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. imperative", "o": ["disapproving", "fascinating", "elegant", "urgent"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. modified", "o": ["smoothed", "changed", "modernized", "explained"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. pivoted", "o": ["leaped", "danced", "turned", "somersaulted"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. recurred", "o": ["growled", "repeated", "performed", "healed"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. disposition", "o": ["tendency", "disposal", "display", "pose"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. imperative", "o": ["furious", "whiny", "commanding", "surprised"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. recurrence", "o": ["instance", "outbreak", "finale", "return"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. prevalent", "o": ["rare", "costly", "sparkling", "precious"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. conjectured", "o": ["failed", "rebelled", "proved", "escaped"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. encompassed", "o": ["exported", "captured", "extricated", "excluded"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. extricate", "o": ["praise", "entangle", "assist", "ignore"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. pivotal", "o": ["insignificant", "silent", "embarrassed", "plain"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. spontaneous", "o": ["celebratory", "rehearsed", "extraordinary", "fascinating"], "a": 1},
+{"q": "obedience : rebellion ::", "o": ["spontaneity : joy", "spontaneity : deliberation", "spontaneity : excitement", "spontaneity : affection"], "a": 1},
+{"q": "medley : music ::", "o": ["anthology : painting", "anthology : dance", "anthology : writing", "anthology : sculpture"], "a": 2},
+{"q": "modest : humble ::", "o": ["anonymous : famous", "anonymous : author", "anonymous : unknown", "anonymous : donation"], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>
