@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 18 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 18 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L18 &nbsp;·&nbsp; Questions: 21 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L18";
+const LESSON_NUM = 18;
+const QUESTIONS = [
+{"q": "The community members decided to turn the unused tract into a park. In this sentence, tract means", "o": ["parking lot.", "building.", "classroom.", "area of land."], "a": 3},
+{"q": "The eighth grade needs to vote on a new delegate to the student council. A delegate is a", "o": ["representative.", "president.", "member.", "chairperson."], "a": 0},
+{"q": "You should not put combustible materials near", "o": ["a fire.", "water.", "a garden.", "garbage cans."], "a": 0},
+{"q": "The inclement weather made it difficult for us to enjoy our vacation. The weather was", "o": ["sunny.", "stormy.", "humid.", "warm."], "a": 1},
+{"q": "I enjoyed reading the movie star's memoir. I enjoyed reading her", "o": ["acceptance speech from an awards ceremony.", "interview with her costar.", "list of recommended exercise routines.", "stories of personal experience."], "a": 3},
+{"q": "Which of these is a tract?", "o": ["your digestive system", "your spine", "your left foot", "your eyes, nose, ears, and mouth"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. aperture", "o": ["opening", "eye", "twig", "fruit"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. cache", "o": ["cave", "coin", "hoard", "value"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. delegated", "o": ["created", "entered", "described", "assigned"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. malady", "o": ["midwife", "tune", "illness", "sarcasm"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. rectified", "o": ["reprimanded", "commanded", "corrected", "chastised"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. tribulation", "o": ["quaking", "suffering", "praising", "reporting"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. requisite", "o": ["required", "skilled", "talented", "knowledgeable"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. tract", "o": ["drawing", "outline", "pamphlet", "diagram"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. inclement", "o": ["careful", "merciful", "obedient", "prompt"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. indelible", "o": ["readable", "sloppy", "erasable", "elegant"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. requisite", "o": ["disorganized", "preceding", "easy", "optional"], "a": 3},
+{"q": "frail : ill ::", "o": ["squeamish : injured", "squeamish : nauseated", "squeamish : irritated", "squeamish : fooled"], "a": 1},
+{"q": "closet : clothing ::", "o": ["cache : hiding", "cache : valuables", "cache : containers", "cache : storage"], "a": 1},
+{"q": "ravenous : hungry ::", "o": ["paramount : attractive", "paramount : curious", "paramount : important", "paramount : hungry"], "a": 2},
+{"q": "epic : long ::", "o": ["vignette : short", "vignette : emotional", "vignette : mournful", "vignette : fitful"], "a": 0},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

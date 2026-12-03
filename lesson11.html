@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 11 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 11 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L11 &nbsp;·&nbsp; Questions: 26 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L11";
+const LESSON_NUM = 11;
+const QUESTIONS = [
+{"q": "To execute an artwork is to", "o": ["buy it.", "sell it.", "create it.", "destroy it."], "a": 2},
+{"q": "A connoisseur of fine food", "o": ["owns many kitchen tools.", "is a professional chef.", "has extensive knowledge of food and cooking.", "owns a restaurant."], "a": 2},
+{"q": "Janet discerned her mother's handwriting on the envelope. This means that she", "o": ["looked for her mother's handwriting but could not find it.", "recognized her mother's handwriting, since it was different from other people's.", "tried to read her mother's handwriting.", "thought the handwriting might be her mother's, but wasn't quite sure."], "a": 1},
+{"q": "When he tells stories, Eli tends to embellish the truth. This means that he", "o": ["avoids lying.", "adds factual details to his stories.", "adds made-up details to his stories.", "sometimes lies to protect himself."], "a": 2},
+{"q": "Little Women exemplifies Louisa May Alcott's best work. This means that the novel", "o": ["is not among Alcott's best works.", "shows what Alcott's best work is like.", "is better than anything else Alcott wrote.", "proves that Alcott is among America's best novelists."], "a": 1},
+{"q": "Some criminals use stolen identification cards to impersonate their victims. This means that the criminals", "o": ["confuse their victims.", "embarrass their victims.", "steal money from their victims.", "pretend to be their victims."], "a": 3},
+{"q": "Who has a pastoral occupation?", "o": ["a minister", "a shepherd", "a businessperson", "a gardener"], "a": 1},
+{"q": "To execute a task is to", "o": ["carry it out.", "ask someone else to do it.", "do it later.", "refuse to do it."], "a": 0},
+{"q": "Find a SYNONYM for each bold word. benign", "o": ["courageous", "neglectful", "close", "gentle"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. discerned", "o": ["described", "sympathized", "comprehended", "explained"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. embellished", "o": ["decorated", "exploded", "constructed", "devoured"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. grotesque", "o": ["graceful", "bizarre", "rocky", "unruly"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. hallowed", "o": ["celebratory", "costumed", "sacred", "grim"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. impersonated", "o": ["stole", "recognized", "criticized", "mimicked"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. malevolence", "o": ["violence", "courage", "hatred", "strength"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. renown", "o": ["wealth", "influence", "power", "fame"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. discerning", "o": ["kindly", "jolly", "perceptive", "humble"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. augment", "o": ["reduce", "dishonor", "lend", "teach"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. benign", "o": ["small", "harmful", "vain", "strict"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. discerned", "o": ["praised", "concealed", "falsified", "overlooked"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. malevolent", "o": ["quiet", "loving", "serene", "nonviolent"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. ornate", "o": ["simple", "comfortable", "welcoming", "dilapidated"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. precarious", "o": ["ordinary", "reclusive", "plain", "secure"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. renowned", "o": ["frail", "unknown", "untalented", "unattractive"], "a": 1},
+{"q": "apprehend : capture ::", "o": ["execute : kill", "execute : imprison", "execute : scold", "execute : warn"], "a": 0},
+{"q": "urban : city ::", "o": ["pastoral : simple", "pastoral : charming", "pastoral : country", "pastoral : shepherd"], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

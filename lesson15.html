@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 15 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 15 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L15 &nbsp;·&nbsp; Questions: 20 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L15";
+const LESSON_NUM = 15;
+const QUESTIONS = [
+{"q": "To discredit a theory is to", "o": ["persuade people to investigate it.", "prove it.", "invent it.", "destroy people's confidence in it."], "a": 3},
+{"q": "Which might make a lurid glow?", "o": ["a streetlight on a clear night", "a sunrise on a clear morning", "a sunset on a hazy evening", "a bedside lamp"], "a": 2},
+{"q": "To whom is a teacher most likely to show deference?", "o": ["students who earn high grades", "students who sometimes fail to turn in their homework", "disrespectful students", "the school principal"], "a": 3},
+{"q": "Why might a gardener cull her vegetable garden?", "o": ["to pick the prettiest flowers", "to remove weeds", "to fertilize the soil in her garden", "because it is time to harvest her vegetables"], "a": 1},
+{"q": "Shane felt a sense of foreboding when he entered the haunted house at the carnival. Shane felt", "o": ["frightened but excited.", "like something bad was going to happen.", "like the decorations didn't seem authentic.", "sick and shaky."], "a": 1},
+{"q": "The park was under police surveillance during the outdoor music festival. The police were", "o": ["checking in occasionally during the event.", "stationed at checkpoints around the park.", "working at the information booth.", "watching the park carefully."], "a": 3},
+{"q": "Find a SYNONYM for each bold word. ascertain", "o": ["protect", "explain", "determine", "organize"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. chastise", "o": ["rebuke", "silence", "instruct", "counsel"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. defer", "o": ["plan", "scheme", "finalize", "postpone"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. desist", "o": ["sicken", "stop", "insist", "discourage"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. lurid", "o": ["irritating", "uncomfortable", "gruesome", "depressing"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. irrational", "o": ["tolerant", "welcoming", "generous", "sensible"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. humane", "o": ["cruel", "childish", "disobedient", "unimportant"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. restive", "o": ["mournful", "patient", "exhausted", "friendly"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. stamina", "o": ["lightheartedness", "brevity", "courage", "weakness"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. chastised", "o": ["lectured", "praised", "warned", "avoided"], "a": 1},
+{"q": "overflow : container ::", "o": ["encroach : advance", "encroach : attack", "encroach : boundary", "encroach : army"], "a": 2},
+{"q": "shame : self-esteem ::", "o": ["discredit : evildoer", "discredit : accuse", "discredit : hurt", "discredit : reputation"], "a": 3},
+{"q": "mock : disrespect ::", "o": ["defer : knowledge", "defer : respect", "defer : authority", "defer : ruler"], "a": 1},
+{"q": "praise : criticize ::", "o": ["perpetuate : terminate", "perpetuate : indefinite", "perpetuate : continue", "perpetuate : facilitate"], "a": 0},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

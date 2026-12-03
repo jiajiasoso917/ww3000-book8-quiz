@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 14 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 14 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L14 &nbsp;·&nbsp; Questions: 23 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L14";
+const LESSON_NUM = 14;
+const QUESTIONS = [
+{"q": "The clock next to my bed has a luminous dial. This means that the dial", "o": ["gives off light.", "is round.", "has a second hand.", "uses Roman numerals."], "a": 0},
+{"q": "The concert in the park was sublime. The concert was", "o": ["acceptable.", "splendid.", "green.", "thoughtful."], "a": 1},
+{"q": "Which of these might you dissect in a biology class?", "o": ["a test tube", "a frog", "a pencil", "water"], "a": 1},
+{"q": "The low water levels made the river stagnant. This means that the river was", "o": ["dirty.", "filled with debris.", "not moving.", "flowing at a slower pace than usual."], "a": 2},
+{"q": "Find a SYNONYM for each bold word. congenial", "o": ["experimental", "congealed", "mixed", "agreeable"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. deciphered", "o": ["spelled", "wondered", "decoded", "puzzled"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. dissected", "o": ["distributed", "battled", "infected", "analyzed"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. enigma", "o": ["symbol", "letter", "mystery", "lava"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. mired", "o": ["stuck", "injured", "furious", "irritated"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. vie", "o": ["change", "win", "experiment", "compete"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. enigmatic", "o": ["puzzling", "automatic", "energetic", "unimportant"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. congenial", "o": ["watery", "irascible", "separate", "worried"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. ineffectual", "o": ["related", "monotonous", "starving", "successful"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. infallible", "o": ["frail", "unreliable", "joyful", "honest"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. luminous", "o": ["unclear", "bright", "cold", "short"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. stagnated", "o": ["tiptoed", "welcomed", "flourished", "comforted"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. voluminous", "o": ["insufficient", "secretive", "impolite", "dark"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. irrepressible", "o": ["honorable", "timid", "smooth", "correct"], "a": 1},
+{"q": "catastrophe : misfortune ::", "o": ["pestilence : sick", "pestilence : insecticide", "pestilence : annoying", "pestilence : disease"], "a": 3},
+{"q": "beach : sand ::", "o": ["mire : ocean", "mire : mud", "mire : desert", "mire : trees"], "a": 1},
+{"q": "century : 100 ::", "o": ["millennium : 1", "millennium : 10", "millennium : 1,000", "millennium : 10,000"], "a": 2},
+{"q": "steadfast : loyal ::", "o": ["infallible : error", "infallible : correct", "infallible : always", "infallible : flawed"], "a": 1},
+{"q": "organize : messy ::", "o": ["decipher : disrespectful", "decipher : impolite", "decipher : illegal", "decipher : puzzling"], "a": 3},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

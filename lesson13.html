@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 13 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 13 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L13 &nbsp;·&nbsp; Questions: 24 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L13";
+const LESSON_NUM = 13;
+const QUESTIONS = [
+{"q": "We conducted our business by barter. This means that we", "o": ["exchanged goods and services without the use of money.", "talked on the phone and exchanged ideas.", "sent payments to each other online.", "had our assistants conduct our business for us."], "a": 0},
+{"q": "To contemplate a change is to", "o": ["hope that things will change.", "wonder whether things will ever change.", "resist changing.", "intend to change."], "a": 3},
+{"q": "Amelia was forced to pay a forfeit because she", "o": ["bought a new car.", "made an error.", "changed her behavior.", "won a game."], "a": 1},
+{"q": "Jared's assets include a house and two cars. In this sentence, assets are", "o": ["items of no importance to Jared.", "items of value that Jared wishes to buy.", "items of value that Jared used to own.", "items of value that Jared currently owns."], "a": 3},
+{"q": "Wei has a real flair for painting. This means that she", "o": ["is better at sculpting.", "is a very talented painter.", "would rather play hockey than paint.", "has taken many art classes."], "a": 1},
+{"q": "The soccer team forfeited their game. This means that", "o": ["the team improved.", "the team won.", "the team was late.", "the team was forced to lose."], "a": 3},
+{"q": "Mr. Tucker's ardent argument for the new library helped to get the necessary funding. Mr. Tucker's argument was", "o": ["sparkling.", "fragrant.", "exquisite.", "passionate."], "a": 3},
+{"q": "Rosa has a contagious illness. This means her illness will", "o": ["spread to others.", "never get better.", "be cured by medication.", "get better soon."], "a": 0},
+{"q": "Find a SYNONYM for each bold word. ardor", "o": ["anger", "garden", "fragrance", "passion"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. contemplate", "o": ["ponder", "copy", "organize", "serve"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. assail", "o": ["assist", "attack", "travel", "increase"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. barter", "o": ["donate", "lose", "trade", "break"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. asset", "o": ["belief", "attempt", "mistake", "quality"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. contagious", "o": ["flammable", "intelligent", "soothing", "catching"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. wrangle", "o": ["agree", "argue", "remember", "forget"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. deter", "o": ["soothe", "facilitate", "reveal", "precede"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. assail", "o": ["trouble", "argue", "ease", "refuse"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. stymied", "o": ["ascended", "assembled", "aided", "controlled"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. innovative", "o": ["impractical", "complicated", "expensive", "unoriginal"], "a": 3},
+{"q": "turmoil : confusion ::", "o": ["mania : boredom", "mania : enthusiasm", "mania : popular", "mania : rare"], "a": 1},
+{"q": "custom : old ::", "o": ["innovation : new", "innovation : conventional", "innovation : cultural", "innovation : method"], "a": 0},
+{"q": "turbulent : calm ::", "o": ["synonymous : well-written", "synonymous : simile", "synonymous : opposite", "synonymous : synonym"], "a": 2},
+{"q": "sage : wisdom ::", "o": ["bonanza : health", "bonanza : disaster", "bonanza : wealth", "bonanza : friendship"], "a": 2},
+{"q": "alarm : warn ::", "o": ["deterrent : encompass", "deterrent : encourage", "deterrent : prevent", "deterrent : destroy"], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

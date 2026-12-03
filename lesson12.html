@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 12 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 12 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L12 &nbsp;·&nbsp; Questions: 22 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L12";
+const LESSON_NUM = 12;
+const QUESTIONS = [
+{"q": "Anne was immersed in an art project. This means that the project", "o": ["was extremely difficult.", "took her full attention.", "did not interest her very much.", "was a painting of the ocean."], "a": 1},
+{"q": "A panorama is a thorough", "o": ["presentation of a subject.", "knowledge of cooking.", "grasp of a language.", "familiarity with a country's culture."], "a": 0},
+{"q": "Words we use in English such as etiquette and gourmet are legacies of the French language. This means that these words", "o": ["are no longer part of the French language.", "passed into the English language long ago.", "were given to English-speaking people as gifts.", "are not really part of the English language."], "a": 1},
+{"q": "Stella paid for college with her legacy from her grandfather. In this sentence, legacy means", "o": ["a check.", "money that her grandfather left her in his will.", "a loan.", "money that her grandfather gave her for her birthday."], "a": 1},
+{"q": "Find a SYNONYM for each bold word. accede", "o": ["consent", "succeed", "confess", "answer"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. affluent", "o": ["tardy", "talkative", "wealthy", "swift"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. artisan", "o": ["dealer", "architect", "craftsperson", "collector"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. irksome", "o": ["itchy", "odd", "gruesome", "annoying"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. ostentatious", "o": ["showy", "tasty", "artificial", "expensive"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. prestigious", "o": ["first", "esteemed", "wealthy", "extravagant"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. reticence", "o": ["embarrassment", "annoyance", "vanity", "silence"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. arbitrary", "o": ["unpredictable", "judgmental", "nervous", "fair"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. prestige", "o": ["honor", "leadership", "intelligence", "bravery"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. reticent", "o": ["massive", "generous", "talkative", "plentiful"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. affluence", "o": ["silence", "misery", "disrepair", "poverty"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. dismantle", "o": ["dress", "hide", "assemble", "lie"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. philanthropy", "o": ["vanity", "stinginess", "envy", "disobedience"], "a": 1},
+{"q": "star : actor ::", "o": ["tycoon : businessperson", "tycoon : famous", "tycoon : teacher", "tycoon : powerful"], "a": 0},
+{"q": "turbulent : chaotic ::", "o": ["prolific : generous", "prolific : productive", "prolific : writer", "prolific : produce"], "a": 1},
+{"q": "miser : saving ::", "o": ["philanthropist : donation", "philanthropist : teaching", "philanthropist : wealthy", "philanthropist : giving"], "a": 3},
+{"q": "banquet : snack ::", "o": ["panorama : sound", "panorama : glimpse", "panorama : window", "panorama : ocean"], "a": 1},
+{"q": "bury : soil ::", "o": ["immerse : gravel", "immerse : liquid", "immerse : dehydrate", "immerse : sand"], "a": 1},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

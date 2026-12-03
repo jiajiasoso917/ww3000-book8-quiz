@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 19 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 19 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L19 &nbsp;·&nbsp; Questions: 23 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L19";
+const LESSON_NUM = 19;
+const QUESTIONS = [
+{"q": "The festival culminated with a performance by a well-known jazz musician. The musician's performance was", "o": ["the first concert during the festival.", "the final, most important concert of the festival.", "a warm-up act for the main performance.", "free of charge."], "a": 1},
+{"q": "A bulwark is a wall-like structure used", "o": ["to enclose a garden.", "for defense or protection.", "to muffle sound.", "as an animal pen."], "a": 1},
+{"q": "Albert glutted himself on peanut butter sandwiches. This means that he", "o": ["had a small snack.", "ate much more than he needed to.", "ate enough to satisfy his hunger.", "ate only one sandwich."], "a": 1},
+{"q": "Shelby wrested the sweater from her sister's grasp. This means that Shelby", "o": ["pulled gently on the sweater until her sister gave up.", "ripped the sweater as she pulled it.", "stretched the sweater as she pulled it.", "pulled the sweater away with a twist."], "a": 3},
+{"q": "Ms. Lopez isn't sure if our science experiment is feasible. Ms. Lopez is worried that our experiment is not", "o": ["expensive.", "worthwhile.", "doable.", "challenging."], "a": 2},
+{"q": "Which of these is a natural phenomenon?", "o": ["a dirt road", "a shooting star", "the Empire State building", "the price of milk"], "a": 1},
+{"q": "The havoc caused by the tornado was difficult to believe. In this sentence, havoc means", "o": ["winds.", "fury.", "depression.", "devastation."], "a": 3},
+{"q": "The military wrested control from elected leaders. In this sentence, wrested means", "o": ["obtained by arguing.", "demanded.", "requested.", "took by force."], "a": 3},
+{"q": "The camp rules stipulated that the lights be out by 10 p.m. This means that", "o": ["10 p.m. was the suggested time for lights-out.", "the lights should be out by sometime between 10 p.m. and 11:00 p.m.", "it was a requirement that the lights be out by 10:00 p.m.", "it didn't matter when the lights were turned off."], "a": 2},
+{"q": "Find a SYNONYM for each bold word. culmination", "o": ["climax", "admiration", "removal", "middle"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. indefatigable", "o": ["talkative", "slender", "joyful", "tireless"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. onslaught", "o": ["attack", "defeat", "retreat", "victory"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. phenomenal", "o": ["holy", "anonymous", "extraordinary", "imaginary"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. engulfed", "o": ["killed", "injured", "discouraged", "overwhelmed"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. bulwark", "o": ["acceptance", "protection", "friendship", "citizenship"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. glut", "o": ["generosity", "compliment", "purity", "scarcity"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. impregnable", "o": ["vulnerable", "capable", "intelligent", "satisfied"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. phenomenon", "o": ["usual", "delight", "expert", "fool"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. susceptible", "o": ["experienced", "intelligent", "protected", "knowledgeable"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. glutted", "o": ["agreed", "scoured", "aided", "drained"], "a": 3},
+{"q": "identical : appearance ::", "o": ["simultaneous : place", "simultaneous : time", "simultaneous : weight", "simultaneous : color"], "a": 1},
+{"q": "delicious : taste ::", "o": ["picturesque : texture", "picturesque : sound", "picturesque : odor", "picturesque : sight"], "a": 3},
+{"q": "joy : happiness ::", "o": ["havoc : boredom", "havoc : curiosity", "havoc : confusion", "havoc : sadness"], "a": 2}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

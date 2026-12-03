@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 17 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 17 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L17 &nbsp;·&nbsp; Questions: 22 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L17";
+const LESSON_NUM = 17;
+const QUESTIONS = [
+{"q": "A coup is an action that brings", "o": ["prosperity.", "suffering.", "major change.", "joy to all."], "a": 2},
+{"q": "Ms. McIlvaine bequeathed her love of writing to us. This means that Ms. McIlvaine", "o": ["told us that she loves to write.", "wrote to us.", "died.", "passed her love of writing on to us."], "a": 3},
+{"q": "An institute is an organization that", "o": ["provides housing for international tourists.", "cares for people who are mentally ill.", "promotes education or another cause.", "governs a nation."], "a": 2},
+{"q": "The governor's speech was more than just rhetoric. In this sentence, rhetoric means", "o": ["the art of using language skillfully.", "exaggerated or insincere language.", "the art of teaching children how to speak properly.", "language that is difficult to understand."], "a": 1},
+{"q": "Which of these describes a patriarch?", "o": ["the female head of a family", "the male head of a family", "the oldest male employee in a company", "the female principal of a school"], "a": 1},
+{"q": "In a military coup, soldiers", "o": ["strengthen the existing government.", "elect new government leaders.", "overthrow the existing government.", "protect a nation from invasion."], "a": 2},
+{"q": "Find a SYNONYM for each bold word. accord", "o": ["comprehension", "music", "rope", "agreement"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. bequest", "o": ["legacy", "journey", "desire", "goal"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. citadel", "o": ["tower", "church", "fortress", "bell"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. conferred", "o": ["delayed", "bestowed", "transported", "covered"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. epoch", "o": ["achievement", "year", "novel", "era"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. instituted", "o": ["established", "punished", "argued", "instructed"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. rapport", "o": ["proposal", "harmony", "essay", "comment"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. renounce", "o": ["pronounce", "reject", "proclaim", "avoid"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. confer", "o": ["consult", "lengthen", "facilitate", "agree"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. affirm", "o": ["pretend", "liquefy", "deny", "flee"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. impeccable", "o": ["faulty", "frail", "kindly", "noisy"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. renunciation", "o": ["silence", "boldness", "acceptance", "profusion"], "a": 2},
+{"q": "dance : movement ::", "o": ["rhetoric : building", "rhetoric : language", "rhetoric : drawing", "rhetoric : sculpture"], "a": 1},
+{"q": "involved : conversation ::", "o": ["embroiled : friendship", "embroiled : correspondence", "embroiled : chat", "embroiled : argument"], "a": 3},
+{"q": "president : leadership ::", "o": ["dignitary : membership", "dignitary : humility", "dignitary : honor", "dignitary : unity"], "a": 2},
+{"q": "give : gift ::", "o": ["bequeath : promotion", "bequeath : vacation", "bequeath : inheritance", "bequeath : deceased"], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

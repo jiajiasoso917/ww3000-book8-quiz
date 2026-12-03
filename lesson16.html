@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 16 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 16 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L16 &nbsp;·&nbsp; Questions: 21 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L16";
+const LESSON_NUM = 16;
+const QUESTIONS = [
+{"q": "A pungent smell is a", "o": ["sweet fragrance.", "sharp smell.", "faint odor.", "flowery scent."], "a": 1},
+{"q": "To indulge your love for junk food is to", "o": ["allow yourself to eat junk food.", "eat healthier foods.", "insist that junk food is delicious.", "find out how much fat junk food contains."], "a": 0},
+{"q": "Which is an antidote to boredom?", "o": ["tedious chores", "an interesting activity", "dull weather", "sleepy people"], "a": 1},
+{"q": "What might help to alleviate a headache?", "o": ["taking a nap", "listening to loud music", "doing homework", "running a marathon"], "a": 0},
+{"q": "A week after the party, the flowers lolled in the vase. The flowers were", "o": ["still standing up straight.", "drooping.", "dried out.", "faded and lifeless."], "a": 1},
+{"q": "Find a SYNONYM for each bold word. bedlam", "o": ["bedtime", "celebration", "exhaustion", "confusion"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. cajole", "o": ["cheer", "capture", "coax", "entertain"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. haggard", "o": ["exhausted", "ancient", "untidy", "filthy"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. incessant", "o": ["unpleasant", "continual", "impolite", "uncomfortable"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. indulge", "o": ["punish", "control", "push", "spoil"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. lolled", "o": ["rolled", "slept", "sprawled", "bounced"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. pungent", "o": ["neutral", "thoughtful", "critical", "careful"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. rue", "o": ["accept", "dread", "remember", "regret"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. strident", "o": ["shrill", "confident", "commanding", "grave"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. immaculate", "o": ["silent", "flawless", "pale", "hungry"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. vehement", "o": ["mild", "defeated", "generous", "humane"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. glib", "o": ["tiny", "inflexible", "sincere", "imprisoned"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. immaculate", "o": ["full", "noisy", "patient", "filthy"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. indulgent", "o": ["thin", "reticent", "strict", "serious"], "a": 2},
+{"q": "pebble : boulder ::", "o": ["pittance : income", "pittance : purse", "pittance : fortune", "pittance : accounting"], "a": 2},
+{"q": "cure : disease ::", "o": ["antidote : dangerous", "antidote : poison", "antidote : relieve", "antidote : remedy"], "a": 1},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

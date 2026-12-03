@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 8 - Lesson 20 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 8 &mdash; Lesson 20 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L20 &nbsp;·&nbsp; Questions: 22 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L20";
+const LESSON_NUM = 20;
+const QUESTIONS = [
+{"q": "Inflammatory speech makes people", "o": ["feel inspired.", "angry.", "remember the past.", "feel patriotic."], "a": 1},
+{"q": "An infection inflamed the wound. This means that the wound", "o": ["was healing slowly.", "required stitches.", "was sore and swollen.", "was not serious."], "a": 2},
+{"q": "Please forbear revealing my secret. In this sentence, forbear means", "o": ["consider.", "don't worry about.", "wait a while before.", "hold back from."], "a": 3},
+{"q": "Living far away from home sometimes makes me feel alienated from my family. I feel", "o": ["independent and happy.", "distinguished.", "alone and cut off from my family.", "overworked."], "a": 2},
+{"q": "The poet wrote with such fervor that Shayna couldn't put the book down. In this sentence, fervor means", "o": ["compassion.", "love.", "intense feeling.", "kindness."], "a": 2},
+{"q": "My friends love to play practical jokes on me because I am so gullible. I am easily", "o": ["excited.", "fooled.", "nauseated.", "upset."], "a": 1},
+{"q": "Find a SYNONYM for each bold word. hindrance", "o": ["distance", "obstacle", "annoyance", "loss"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. inflamed", "o": ["challenged", "confused", "angered", "saddened"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. ordained", "o": ["disordered", "preached", "explained", "ordered"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. reproached", "o": ["angered", "blamed", "proceeded", "considered"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. surpassed", "o": ["hurried", "raced", "exceeded", "matched"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. vilified", "o": ["slandered", "questioned", "argued", "pestered"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. rejoinder", "o": ["reply", "criticism", "taunt", "compliment"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. alienate", "o": ["befriend", "familiarize", "clarify", "reveal"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. forbearance", "o": ["cowardice", "impatience", "envy", "vanity"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. overt", "o": ["hearty", "narrow", "ancient", "secret"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. recant", "o": ["confirm", "whisper", "straighten", "praise"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. reproach", "o": ["departure", "honor", "freshness", "immaturity"], "a": 1},
+{"q": "immaculate : clean ::", "o": ["servile : chore", "servile : servant", "servile : honest", "servile : humble"], "a": 3},
+{"q": "screech : peep ::", "o": ["ovation : stage", "ovation : applause", "ovation : audience", "ovation : performers"], "a": 1},
+{"q": "inaugurate : governor ::", "o": ["ordain : president", "ordain : rabbi", "ordain : teacher", "ordain : synagogue"], "a": 1},
+{"q": "joyful : happy ::", "o": ["fervent : embarrassed", "fervent : sad", "fervent : shy", "fervent : eager"], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>
